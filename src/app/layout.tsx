@@ -27,12 +27,12 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'Dashboard-core | Admin Dashboard Starter Kit',
-  description: 'Dashboard-core is an Admin Dashboard Starter Kit.',
+  title: 'Dashboard-core | Next.js Admin Dashboard Starter Kit',
+  description: 'Start building your application, not its foundation. Dashboard-core is a self-hosted Next.js admin dashboard starter kit that saves developers weeks of repetitive setup on authentication, user management, and dashboard infrastructure.',
   metadataBase: new URL(`${process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000'}`),
   openGraph: {
-    title: 'Dashboard-core | Admin Dashboard Starter Kit',
-    description: 'Dashboard-core is an Admin Dashboard Starter Kit.',
+    title: 'Dashboard-core | Next.js Admin Dashboard Starter Kit',
+    description: 'Start building your application, not its foundation. Dashboard-core is a self-hosted Next.js admin dashboard starter kit that saves developers weeks of repetitive setup on authentication, user management, and dashboard infrastructure.',
     type: 'website',
     siteName: 'Dashboard-core',
     url: process.env.NEXT_PUBLIC_APP_URL,
@@ -48,8 +48,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Dashboard-core | Admin Dashboard Starter Kit',
-    description: 'Dashboard-core is an Admin Dashboard Starter Kit.'
+    title: 'Dashboard-core | Next.js Admin Dashboard Starter Kit',
+    description: 'Start building your application, not its foundation. Dashboard-core is a self-hosted Next.js admin dashboard starter kit that saves developers weeks of repetitive setup on authentication, user management, and dashboard infrastructure.'
   }
 }
 

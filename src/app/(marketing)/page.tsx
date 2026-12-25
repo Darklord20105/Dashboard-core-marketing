@@ -17,12 +17,12 @@ import MarketingContainer from '@/components/marketing/MarketingContainer'
 import PricingSection from '@/components/marketing/PricingSection'
 
 const features = [
-  { icon: LockKeyhole, title: 'Complete authentication foundation', description: 'Email and password sign-in, public registration, email verification, session management, and password recovery with Better Auth.' },
-  { icon: UsersRound, title: 'Administrator user management',  description: 'Manage application accounts with administrator-only user listing, search, pagination, role updates, banning, and deletion.' },
-  { icon: ShieldCheck, title: 'Protected access', description: 'Authenticated routes and role checks keep administrator screens behind access controls.' },
-  { icon: Layers3, title: 'Responsive dashboard UI', description: 'A ready-to-adapt dashboard shell with navigation, tables, forms, and profile screens.' },
-  { icon: Blocks, title: 'Reusable components', description: 'Build from the included shadcn-style components and shared UI patterns.' },
-  { icon: MoonStar, title: 'Light and dark themes', description: 'Choose light, dark, or follow the operating system theme.' }
+  { icon: LockKeyhole, title: 'Complete authentication foundation', description: 'Don\'t build auth from scratch. Sign-in, registration, email verification, and password recovery are ready to use.' },
+  { icon: UsersRound, title: 'Administrator user management',  description: 'A complete admin user panel so you don\'t have to build one. List, search, paginate, update roles, ban, and delete accounts.' },
+  { icon: ShieldCheck, title: 'Protected access', description: 'Route and role protection out of the box. Keep admin screens secure without writing access control logic.' },
+  { icon: Layers3, title: 'Responsive dashboard UI', description: 'A complete dashboard shell with navigation, tables, forms, and profiles. Adapt it to your application instead of starting from blank pages.' },
+  { icon: Blocks, title: 'Reusable components', description: 'Included shadcn-style UI components and shared patterns. Build your interface faster without designing from scratch.' },
+  { icon: MoonStar, title: 'Light and dark themes', description: 'Light, dark, and system theme support built in. No extra configuration needed.' }
 ]
 
 const screenshots = [
@@ -48,8 +48,8 @@ const Page = () => {
           <div className='mb-5 inline-flex items-center gap-2 rounded-full border bg-muted/50 px-3 py-1 text-xs font-medium text-muted-foreground'>
             <Code2 className='size-3.5' /> Next.js admin dashboard starter kit
           </div>
-          <h1 className='text-4xl font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl'>A modern foundation for your next web application.</h1>
-          <p className='mt-6 max-w-lg text-base leading-7 text-muted-foreground sm:text-lg'>Dashboard-core is a self-hosted Next.js admin dashboard starter kit with authentication, administrator user management, and reusable dashboard UI.</p>
+          <h1 className='text-4xl font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl'>Start building your application. Not its foundation.</h1>
+          <p className='mt-6 max-w-lg text-base leading-7 text-muted-foreground sm:text-lg'>Skip the repetitive setup. Dashboard-core gives you a ready-to-use Next.js foundation with authentication, user management, and a responsive dashboard shell—so you spend less time on infrastructure and more time building what makes your application different.</p>
           <div className='mt-8 flex flex-wrap gap-3'>
             <Button nativeButton={false} render={<Link href={process.env.NEXT_PUBLIC_LOGIN_URL || '/auth/login'} />} size='lg'>Explore the demo <ArrowRight /></Button>
             <Button nativeButton={false} render={<a href='#features' />} variant='outline' size='lg'>Explore features</Button>
@@ -72,9 +72,9 @@ const Page = () => {
       <section id='features' className='scroll-mt-20 border-y bg-muted/30'>
         <MarketingContainer className='py-16 lg:py-20'>
           <div className='max-w-2xl'>
-            <p className='text-sm font-medium text-muted-foreground'>A practical starting point</p>
-            <h2 className='mt-2 text-3xl font-semibold tracking-tight sm:text-4xl'>The foundation is ready. Make it yours.</h2>
-            <p className='mt-4 leading-7 text-muted-foreground'>Start with working authentication and admin workflows, then shape the interface around your application.</p>
+            <p className='text-sm font-medium text-muted-foreground'>Skip the setup. Start building.</p>
+            <h2 className='mt-2 text-3xl font-semibold tracking-tight sm:text-4xl'>Ready-to-use infrastructure. Your application logic on top.</h2>
+            <p className='mt-4 leading-7 text-muted-foreground'>Skip repetitive setup and get a head start on the foundations your application needs.</p>
           </div>
           <div className='mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3'>
             {features.map(({ icon: Icon, title, description }) => (
@@ -92,10 +92,10 @@ const Page = () => {
         <MarketingContainer>
         <div className='flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between'>
           <div className='max-w-2xl'>
-            <p className='text-sm font-medium text-muted-foreground'>Inside Dashboard-core</p>
-            <h2 className='mt-2 text-3xl font-semibold tracking-tight sm:text-4xl'>A closer look at the interface</h2>
+            <p className='text-sm font-medium text-muted-foreground'>A working foundation, not just designs</p>
+            <h2 className='mt-2 text-3xl font-semibold tracking-tight sm:text-4xl'>Real screens from the starter kit you\'ll receive</h2>
           </div>
-          <p className='max-w-md text-sm leading-6 text-muted-foreground'>Screens show the included interface with sample data. Adapt the screens and connect the workflows to your product.</p>
+          <p className='max-w-md text-sm leading-6 text-muted-foreground'>These are working interfaces you can adapt to your product—not static design mockups. Every screen connects to the included authentication, user management, and dashboard shell.</p>
         </div>
         <div className='mt-9 grid gap-5 md:grid-cols-3'>
           {screenshots.map(screenshot => (

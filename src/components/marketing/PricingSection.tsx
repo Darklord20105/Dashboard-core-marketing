@@ -9,6 +9,7 @@ import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 
 import { Button } from '@/components/ui/button'
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { errorToast, successToast } from '@/components/ui/sonner'
 import { Textarea } from '@/components/ui/textarea'
 import MarketingContainer from '@/components/marketing/MarketingContainer'
@@ -259,10 +260,13 @@ const PricingSection = () => {
     <section id='pricing' className='bg-muted/30 scroll-mt-20 border-y'>
       <MarketingContainer className='py-16 lg:py-20'>
         <div className='mx-auto max-w-2xl text-center'>
-          <p className='text-muted-foreground text-sm font-medium'>Straightforward pricing</p>
-          <h2 className='mt-2 text-3xl font-semibold tracking-tight sm:text-4xl'>Choose the right starting point.</h2>
+          <p className='text-muted-foreground text-sm font-medium'>Simple pricing for your starting point</p>
+          <h2 className='mt-2 text-3xl font-semibold tracking-tight sm:text-4xl'>
+            Get your development head start for $19.
+          </h2>
           <p className='text-muted-foreground mt-4 leading-7'>
-            One-time starting prices. Feature request scope and price are confirmed before development.
+            "Get the complete Dashboard-core starter kit for a one-time payment. Need something beyond the starter kit?
+            We also offer feature customization and custom development.{' '}
           </p>
         </div>
 
@@ -300,10 +304,10 @@ const PricingSection = () => {
                       className='mt-5 grid gap-4 border-t pt-5'
                     >
                       <p className='text-muted-foreground text-sm leading-6'>
-                        Starter Kit price: <strong className='text-foreground'>$19</strong>. Submitting this form does
-                        not complete a purchase or trigger a payment. After reviewing your request, we will email you
-                        the payment amount, supported network, and wallet instructions. Your source package will be
-                        delivered after payment has been verified.
+                        Starter Kit price: <strong className='text-foreground'>$19</strong>. Submitting this form sends
+                        a purchase request—it does not collect payment. After we review your request, we will email you
+                        payment instructions (amount, supported network, and wallet details). Your source package is
+                        delivered after payment is verified.
                       </p>
                       <div className='sr-only' aria-hidden='true'>
                         <label>
@@ -613,36 +617,51 @@ const PricingSection = () => {
               What fits the small-feature scope?
             </h3>
           </div>
-          <div className='mt-7 grid gap-4 md:grid-cols-2'>
-            <article className='bg-background rounded-xl border p-6 sm:p-7'>
-              <h4 className='font-semibold'>What counts as a small feature?</h4>
-              <ul className='text-muted-foreground mt-4 space-y-3 text-sm leading-6'>
-                {smallFeatureExamples.map(example => (
-                  <li key={example} className='flex items-start gap-2.5'>
-                    <Check className='mt-1 size-4 shrink-0' aria-hidden='true' />
-                    <span>{example}</span>
-                  </li>
-                ))}
-              </ul>
-            </article>
-            <article className='bg-muted/50 rounded-xl border border-dashed p-6 sm:p-7'>
-              <h4 className='font-semibold'>What does not qualify?</h4>
-              <p className='text-muted-foreground mt-1 text-sm'>These require an extended request or custom quote:</p>
-              <ul className='text-muted-foreground mt-3 space-y-3 text-sm leading-6'>
-                {outOfScopeExamples.map(example => (
-                  <li key={example} className='flex items-start gap-2.5'>
-                    <span className='mt-2 size-1.5 shrink-0 rounded-full bg-current' aria-hidden='true' />
-                    <span>{example}</span>
-                  </li>
-                ))}
-              </ul>
-            </article>
+          <div className='mt-7 space-y-3'>
+            <Collapsible>
+              <CollapsibleTrigger className='hover:bg-muted/50 flex w-full items-center justify-between rounded-xl border p-4 text-left transition-colors'>
+                <h4 className='font-semibold'>What counts as a small feature?</h4>
+              </CollapsibleTrigger>
+              <CollapsibleContent className='py-3'>
+                <ul className='text-muted-foreground space-y-3 text-sm leading-6'>
+                  {smallFeatureExamples.map(example => (
+                    <li key={example} className='flex items-start gap-2.5'>
+                      <Check className='mt-1 size-4 shrink-0' aria-hidden='true' />
+                      <span>{example}</span>
+                    </li>
+                  ))}
+                </ul>
+              </CollapsibleContent>
+            </Collapsible>
+            <Collapsible>
+              <CollapsibleTrigger className='hover:bg-muted/50 flex w-full items-center justify-between rounded-xl border p-4 text-left transition-colors'>
+                <h4 className='font-semibold'>What does not qualify?</h4>
+              </CollapsibleTrigger>
+              <CollapsibleContent className='py-3'>
+                <p className='text-muted-foreground text-sm'>These require an extended request or custom quote:</p>
+                <ul className='text-muted-foreground mt-3 space-y-3 text-sm leading-6'>
+                  {outOfScopeExamples.map(example => (
+                    <li key={example} className='flex items-start gap-2.5'>
+                      <span className='mt-2 size-1.5 shrink-0 rounded-full bg-current' aria-hidden='true' />
+                      <span>{example}</span>
+                    </li>
+                  ))}
+                </ul>
+              </CollapsibleContent>
+            </Collapsible>
+            <Collapsible defaultOpen>
+              <CollapsibleTrigger className='hover:bg-muted/50 flex w-full items-center justify-between rounded-xl border p-4 text-left transition-colors'>
+                <h4 className='font-semibold'>How pricing and review work</h4>
+              </CollapsibleTrigger>
+              <CollapsibleContent className='py-3'>
+                <p className='text-muted-foreground text-sm leading-6'>
+                  Feature count is a starting guide, not the only factor in pricing. One complicated feature may require
+                  more work than several simple changes. Every request is reviewed before payment, and the final scope
+                  and price must be approved before development begins.
+                </p>
+              </CollapsibleContent>
+            </Collapsible>
           </div>
-          <p className='bg-background text-muted-foreground mx-auto mt-5 max-w-4xl rounded-lg border px-5 py-4 text-sm leading-6'>
-            Feature count is a starting guide, not the only factor in pricing. One complicated feature may require more
-            work than several simple changes. Every request is reviewed before payment, and the final scope and price
-            must be approved before development begins.
-          </p>
         </div>
       </MarketingContainer>
     </section>
